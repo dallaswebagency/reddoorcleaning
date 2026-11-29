@@ -145,7 +145,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hall{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.8vw,26px);position:relative;z-index:2}
 .hdoor{all:unset;min-width:0;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;perspective:1100px;-webkit-tap-highlight-color:transparent}
 .hdoor:focus-visible .jamb{outline:2px solid #FF8F91;outline-offset:4px}
-.transom{display:block;text-align:center;font-family:'DM Mono',monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#d9b97a;background:linear-gradient(180deg,#2b2321,#221c1a);border:1px solid #3a302d;border-bottom:0;padding:10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s,background .3s}
+.transom{display:block;text-align:center;font-family:'DM Mono',monospace;font-size:clamp(.6rem,.78vw,.72rem);letter-spacing:.03em;text-transform:uppercase;color:#d9b97a;background:linear-gradient(180deg,#2b2321,#221c1a);border:1px solid #3a302d;border-bottom:0;padding:10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s,background .3s}
 .hdoor.on .transom{color:#fff;background:var(--red);border-color:var(--red)}
 .jamb{position:relative;display:block;aspect-ratio:.5;background:#3a302d;padding:7px 7px 0;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
 .room{position:absolute;inset:7px 7px 0;overflow:hidden;background:#000}
