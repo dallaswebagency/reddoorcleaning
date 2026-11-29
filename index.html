@@ -139,20 +139,44 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .svc-sec h2{font-size:clamp(2.1rem,4vw,3.4rem);max-width:15em;margin-top:14px;color:#fff}
 .svc-sec .head p{max-width:30em;color:#BFB1AA}
 .svc-sec .kicker{color:#FF6B6E}
-.panels{display:flex;gap:10px;height:clamp(520px,64vh,620px)}
-.panel{position:relative;flex:1;min-width:0;overflow:hidden;cursor:pointer;transition:flex 0.7s cubic-bezier(.6,0,.2,1);background:#000;outline-offset:3px}
-.panel.on{flex:4.2}
-.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .6s,transform 1.2s;transform:scale(1.08)}
-.panel.on img{opacity:.75;transform:scale(1)}
-.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,10,10,.95) 0%,rgba(15,10,10,.35) 55%,rgba(15,10,10,.1));pointer-events:none}
-.panel .vt{position:absolute;left:50%;bottom:28px;z-index:2;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:'Fraunces',serif;font-size:1.35rem;font-weight:500;white-space:nowrap;color:#fff;transition:opacity .3s}
-.panel.on .vt{opacity:0}
-.panel .num{position:absolute;top:18px;left:18px;z-index:2;font-family:'DM Mono',monospace;font-size:.8rem;color:#FF8F91}
-.panel .body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:34px;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .5s;pointer-events:none;max-width:560px}
-.panel.on .body{opacity:1;transform:none;transition-delay:.35s;pointer-events:auto}
-.panel h3{font-size:clamp(1.6rem,2.4vw,2.2rem);color:#fff;margin-bottom:12px}
-.panel p{color:#E3D7D0;font-size:1rem;margin-bottom:18px}
-.panel .more{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:#fff;border-bottom:2px solid var(--red);padding-bottom:3px}
+.svc-sec::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.03) 79px 80px);pointer-events:none}
+.svc-sec .wrap{position:relative}
+.hall-wrap{position:relative;padding:0 6px}
+.hall{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.8vw,26px);position:relative;z-index:2}
+.hdoor{all:unset;min-width:0;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;perspective:1100px;-webkit-tap-highlight-color:transparent}
+.hdoor:focus-visible .jamb{outline:2px solid #FF8F91;outline-offset:4px}
+.transom{display:block;text-align:center;font-family:'DM Mono',monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#d9b97a;background:linear-gradient(180deg,#2b2321,#221c1a);border:1px solid #3a302d;border-bottom:0;padding:10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s,background .3s}
+.hdoor.on .transom{color:#fff;background:var(--red);border-color:var(--red)}
+.jamb{position:relative;display:block;aspect-ratio:.5;background:#3a302d;padding:7px 7px 0;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.room{position:absolute;inset:7px 7px 0;overflow:hidden;background:#000}
+.room img{width:100%;height:100%;object-fit:cover;opacity:.9;transform:scale(1.15);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hdoor.on .room img{transform:scale(1)}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 60%);opacity:1;transition:opacity .8s}
+.hdoor.on .room::after{opacity:.2}
+.dleaf{position:absolute;inset:7px 7px 0;transform-origin:left center;transition:transform .95s cubic-bezier(.7,0,.25,1);background:linear-gradient(100deg,#EE2124,#DD1A1E 65%,#C8171B);box-shadow:inset -6px 0 14px rgba(0,0,0,.22);transform-style:preserve-3d}
+.dleaf::before,.dleaf::after{content:"";position:absolute;left:14%;right:14%;border:2px solid rgba(110,8,10,.5);box-shadow:inset 0 0 0 3px rgba(255,255,255,.07)}
+.dleaf::before{top:8%;height:44%}.dleaf::after{bottom:7%;height:32%}
+.dleaf .knob{position:absolute;right:9%;top:55%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3d0,#c9a24b 55%,#7d5f1f);box-shadow:0 1px 3px rgba(0,0,0,.45)}
+@media (hover:hover){.hdoor:not(.on):hover .dleaf{transform:rotateY(-24deg)}}
+.hdoor.on .dleaf{transform:rotateY(-80deg)}
+.floor{height:70px;margin:0 -6px;background:linear-gradient(180deg,#2c2422 0%,#141010 100%);position:relative;overflow:hidden}
+.floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 120px,rgba(255,255,255,.035) 120px 122px)}
+.floor::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.12)}
+.hall{-webkit-box-reflect:below 0 linear-gradient(transparent 82%,rgba(255,255,255,.13))}
+.svc-detail{position:relative;margin-top:44px;display:grid;min-height:360px}
+.sd{grid-area:1/1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s,transform .6s,visibility 0s .6s}
+.sd.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .25s,transform .7s .25s,visibility 0s}
+.sd-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.sd-img img{width:100%;height:100%;object-fit:cover}
+.sd-img::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--red)}
+.sd-n{font-family:'DM Mono',monospace;font-size:.82rem;color:#FF8F91}
+.sd h3{font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin:10px 0 16px}
+.sd p{color:#D8CBC4;margin-bottom:22px;max-width:34em}
+.sd .more{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:#fff;border-bottom:2px solid var(--red);padding-bottom:3px}
+.sd .more:hover{color:#FFB3B4}
+.sd-nav{position:absolute;right:0;bottom:0;display:flex;gap:10px;z-index:3}
+.sd-nav button{width:50px;height:50px;border:1px solid #4a403d;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.sd-nav button:hover{background:var(--red);border-color:var(--red)}
 
 /* pitch */
 .pitch{padding-block:clamp(80px,10vw,140px);text-align:left}
@@ -310,8 +334,8 @@ details[open] .ans{animation:drop .4s ease}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:1080px){
-  .nav{position:fixed;inset:calc(84px + env(safe-area-inset-top,0px)) 0 auto 0;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;padding:10px 22px 22px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1;box-shadow:0 20px 40px var(--shadow)}
-  .nav.open{transform:none}
+  .nav{position:fixed;inset:calc(84px + env(safe-area-inset-top,0px)) 0 auto 0;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;padding:10px 22px 22px;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .35s,visibility 0s .35s;z-index:-1;box-shadow:0 20px 40px var(--shadow)}
+  .nav.open{transform:none;visibility:visible;transition:transform .35s}
   .nav>a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
   .nav .btn{margin-top:14px;justify-content:center}
   .burger{display:inline-flex}
@@ -323,12 +347,13 @@ details[open] .ans{animation:drop .4s ease}
 }
 @media (max-width:900px){
   .welcome .wrap,.dir-sec .wrap,.green .wrap,.staff .wrap,.faq .wrap,.cta .wrap,.pitch .wrap{grid-template-columns:1fr}
-  .panels{flex-direction:column;height:auto}
-  .panel{flex:none;height:96px;transition:height .7s cubic-bezier(.6,0,.2,1)}
-  .panel.on{flex:none;height:440px}
-  .panel .vt{writing-mode:horizontal-tb;transform:none;left:24px;bottom:auto;top:50%;translate:0 -50%}
-  .panel .num{top:12px}
-  .panel .body{padding:24px}
+  .hall{grid-template-columns:repeat(3,minmax(0,1fr));-webkit-box-reflect:unset;row-gap:22px;gap:12px}
+  .transom{white-space:normal;font-size:.62rem;letter-spacing:.04em;padding:7px 4px;min-height:3.4em;display:flex;align-items:center;justify-content:center;line-height:1.25}
+  .jamb{aspect-ratio:.6}
+  .floor{display:none}
+  .sd{grid-template-columns:1fr;align-items:start}
+  .svc-detail{margin-top:30px;padding-bottom:64px}
+  .sd-nav{left:0;right:auto}
   .board .chk{width:110px;right:-8px}
   .map-card{position:relative;top:0}
   .more-row{grid-template-columns:1fr}.more-row a{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
@@ -475,61 +500,61 @@ details[open] .ans{animation:drop .4s ease}
       </div>
       <p>For over a decade we’ve been providing office cleaning and janitorial services to a wide variety of businesses in and around Edmonton.</p>
     </div>
-    <div class="panels" id="panels">
-      <article class="panel on" tabindex="0">
-        <img src="images/svc-commercial.jpg" alt="Commercial and office cleaning">
-        <span class="vt">Commercial &amp; Office</span>
-        <div class="body">
-          <h3>Commercial &amp; Office Cleaning</h3>
-          <p>Commercial and office cleaning is our specialty. We have experience cleaning all types of commercial buildings, from large office towers to smaller offices – and we only use environmentally friendly cleaning materials.</p>
-          <a class="more" href="https://www.reddoorcleaning.ca/edmonton-commercial-office-cleaning/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
+    <div class="hall-wrap">
+      <div class="hall" id="hall">
+      <button class="hdoor on" data-i="0" aria-label="Open: Commercial &amp; Office Cleaning" aria-pressed="true">
+        <span class="transom">Commercial &amp; Office</span>
+        <span class="jamb"><span class="room"><img src="images/svc-commercial.jpg" alt=""></span><span class="dleaf"><span class="knob"></span></span></span>
+      </button>
+      <button class="hdoor" data-i="1" aria-label="Open: Office Cleaning Against Viruses and Bacteria" aria-pressed="false">
+        <span class="transom">Viruses &amp; Bacteria</span>
+        <span class="jamb"><span class="room"><img src="images/svc-disinfect.jpg" alt=""></span><span class="dleaf"><span class="knob"></span></span></span>
+      </button>
+      <button class="hdoor" data-i="2" aria-label="Open: Post Construction Cleaning" aria-pressed="false">
+        <span class="transom">Post Construction</span>
+        <span class="jamb"><span class="room"><img src="images/svc-postconstruction.jpg" alt=""></span><span class="dleaf"><span class="knob"></span></span></span>
+      </button>
+      <button class="hdoor" data-i="3" aria-label="Open: Floor Stripping &amp; Waxing" aria-pressed="false">
+        <span class="transom">Stripping &amp; Waxing</span>
+        <span class="jamb"><span class="room"><img src="images/svc-floor.jpg" alt=""></span><span class="dleaf"><span class="knob"></span></span></span>
+      </button>
+      <button class="hdoor" data-i="4" aria-label="Open: Carpet Cleaning Services" aria-pressed="false">
+        <span class="transom">Carpet Cleaning</span>
+        <span class="jamb"><span class="room"><img src="images/svc-carpet.jpg" alt=""></span><span class="dleaf"><span class="knob"></span></span></span>
+      </button>
+      <button class="hdoor" data-i="5" aria-label="Open: Computer Disinfecting Services" aria-pressed="false">
+        <span class="transom">Computer Disinfecting</span>
+        <span class="jamb"><span class="room"><img src="images/svc-computer.jpg" alt=""></span><span class="dleaf"><span class="knob"></span></span></span>
+      </button>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
+    </div>
+    <div class="svc-detail" id="svcdetail">
+      <article class="sd on" data-i="0">
+        <div class="sd-img"><img src="images/svc-commercial.jpg" alt="Commercial &amp; Office Cleaning"></div>
+        <div class="sd-txt"><span class="sd-n">Door 1 of 6</span><h3>Commercial &amp; Office Cleaning</h3><p>Commercial and office cleaning is our specialty. We have experience cleaning all types of commercial buildings, from large office towers to smaller offices. We understand that no two cleaning jobs are the same and treat each one with care – using only environmentally friendly cleaning materials.</p><a class="more" href="https://www.reddoorcleaning.ca/edmonton-commercial-office-cleaning/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
-      <article class="panel" tabindex="0">
-        <img src="images/svc-disinfect.jpg" alt="Disinfecting common touch points">
-        <span class="vt">Viruses &amp; Bacteria</span>
-        <div class="body">
-          <h3>Office Cleaning Against Viruses and Bacteria</h3>
-          <p>We use a stronger disinfectant on common touch points like doorknobs, railings, elevators, light switch plates, bathroom taps and toilet flushers – keeping your workplace as virus and bacteria free as possible.</p>
-          <a class="more" href="https://www.reddoorcleaning.ca/contact/">Contact us <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
+      <article class="sd" data-i="1">
+        <div class="sd-img"><img src="images/svc-disinfect.jpg" alt="Office Cleaning Against Viruses and Bacteria"></div>
+        <div class="sd-txt"><span class="sd-n">Door 2 of 6</span><h3>Office Cleaning Against Viruses and Bacteria</h3><p>We use a new, stronger disinfectant on common touch points like doorknobs, railings, elevators, tables, chairs, light switch plates, door locks, bathroom taps and toilet flushers – keeping your workplace as virus and bacteria free as possible.</p><a class="more" href="https://www.reddoorcleaning.ca/contact/">Contact us <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
-      <article class="panel" tabindex="0">
-        <img src="images/svc-postconstruction.jpg" alt="Post construction cleaning">
-        <span class="vt">Post Construction</span>
-        <div class="body">
-          <h3>Post Construction Cleaning</h3>
-          <p>After a construction job there is a lot of dust and debris to clean. We are skilled and trained in post construction cleaning, using specialized products, equipment and properly trained staff.</p>
-          <a class="more" href="https://www.reddoorcleaning.ca/post-construction-cleaning-edmonton/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
+      <article class="sd" data-i="2">
+        <div class="sd-img"><img src="images/svc-postconstruction.jpg" alt="Post Construction Cleaning"></div>
+        <div class="sd-txt"><span class="sd-n">Door 3 of 6</span><h3>Post Construction Cleaning</h3><p>After a construction job there is a lot of dust and debris that can become airborne and affect building occupants. Post-construction clean-up requires specialized cleaning products, equipment and properly trained staff – and we’re skilled and trained in all three.</p><a class="more" href="https://www.reddoorcleaning.ca/post-construction-cleaning-edmonton/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
-      <article class="panel" tabindex="0">
-        <img src="images/svc-floor.jpg" alt="Floor stripping and waxing">
-        <span class="vt">Floor Stripping &amp; Waxing</span>
-        <div class="body">
-          <h3>Floor Stripping &amp; Waxing</h3>
-          <p>If your floors are looking dirty and dull, our stripping service makes them shine and look brand new – then we wax them so they stay protected. We recommend waxing every 2 to 3 months.</p>
-          <a class="more" href="https://www.reddoorcleaning.ca/floor-stripping-waxing-services/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
+      <article class="sd" data-i="3">
+        <div class="sd-img"><img src="images/svc-floor.jpg" alt="Floor Stripping &amp; Waxing"></div>
+        <div class="sd-txt"><span class="sd-n">Door 4 of 6</span><h3>Floor Stripping &amp; Waxing</h3><p>If your floors are looking dirty and dull, our stripping service makes them shine and look brand new – then we wax them so they stay protected and the shine lasts longer. We recommend waxing every 2 to 3 months.</p><a class="more" href="https://www.reddoorcleaning.ca/floor-stripping-waxing-services/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
-      <article class="panel" tabindex="0">
-        <img src="images/svc-carpet.jpg" alt="Commercial carpet cleaning">
-        <span class="vt">Carpet Cleaning</span>
-        <div class="body">
-          <h3>Carpet Cleaning Services</h3>
-          <p>Our carpet cleaning machines provide a deep clean and are not truck mounted, so we can bring them to any floor and clean any carpet in the building.</p>
-          <a class="more" href="https://www.reddoorcleaning.ca/carpet-cleaning-stain-removal/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
+      <article class="sd" data-i="4">
+        <div class="sd-img"><img src="images/svc-carpet.jpg" alt="Carpet Cleaning Services"></div>
+        <div class="sd-txt"><span class="sd-n">Door 5 of 6</span><h3>Carpet Cleaning Services</h3><p>Routine carpet maintenance is key to your carpet’s longevity. Our carpet cleaning machines provide a deep clean and are not truck mounted, so we can bring them to any floor and clean any carpet in the building.</p><a class="more" href="https://www.reddoorcleaning.ca/carpet-cleaning-stain-removal/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
-      <article class="panel" tabindex="0">
-        <img src="images/svc-computer.jpg" alt="Computer and desk disinfecting">
-        <span class="vt">Computer Disinfecting</span>
-        <div class="body">
-          <h3>Computer Disinfecting Services</h3>
-          <p>We use hospital-grade disinfectant wipes to properly sanitize every workstation and help prevent the spread of cold and flu in your office.</p>
-          <a class="more" href="https://www.reddoorcleaning.ca/desk-computer-disinfecting/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
+      <article class="sd" data-i="5">
+        <div class="sd-img"><img src="images/svc-computer.jpg" alt="Computer Disinfecting Services"></div>
+        <div class="sd-txt"><span class="sd-n">Door 6 of 6</span><h3>Computer Disinfecting Services</h3><p>Computers and other devices can carry bacteria such as E. coli. We use hospital-grade disinfectant wipes and make sure every workstation is properly sanitized to help prevent the spread of cold and flu in your office.</p><a class="more" href="https://www.reddoorcleaning.ca/desk-computer-disinfecting/">Learn more <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
+      <div class="sd-nav"><button id="sdprev" aria-label="Previous service"><svg class="ico" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button><button id="sdnext" aria-label="Next service"><svg class="ico"><use href="#i-arrow"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -777,14 +802,13 @@ details[open] .ans{animation:drop .4s ease}
   var b=d.getElementById('burger'),n=d.getElementById('nav');
   b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
   n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open')})});
-  // service door panels
-  var ps=[].slice.call(d.querySelectorAll('.panel'));
-  function act(p){ps.forEach(function(x){x.classList.toggle('on',x===p)})}
-  ps.forEach(function(p){
-    p.addEventListener('click',function(e){if(!p.classList.contains('on')){e.preventDefault();act(p)}});
-    p.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover) and (min-width:901px)').matches)act(p)});
-    p.addEventListener('focus',function(){act(p)});
-  });
+  // service hallway doors
+  var hd=[].slice.call(d.querySelectorAll('.hdoor')),sds=[].slice.call(d.querySelectorAll('.sd')),cur=0;
+  function openDoor(i){cur=(i+hd.length)%hd.length;hd.forEach(function(x,k){x.classList.toggle('on',k===cur);x.setAttribute('aria-pressed',k===cur)});sds.forEach(function(x,k){x.classList.toggle('on',k===cur)})}
+  hd.forEach(function(b,i){b.addEventListener('click',function(){openDoor(i);if(innerWidth<901)setTimeout(function(){d.getElementById('svcdetail').scrollIntoView({behavior:'smooth',block:'start'})},500)})});
+  d.getElementById('sdprev').addEventListener('click',function(){openDoor(cur-1)});
+  d.getElementById('sdnext').addEventListener('click',function(){openDoor(cur+1)});
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){hd[0].classList.remove('on');var ho=new IntersectionObserver(function(es){if(es[0].isIntersecting){setTimeout(function(){if(!hd.some(function(x){return x.classList.contains('on')}))openDoor(0)},250);ho.disconnect()}},{threshold:.45});ho.observe(d.getElementById('hall'))}
   // video
   var v=d.getElementById('video');
   function play(){if(v.querySelector('iframe'))return;var f=d.createElement('iframe');f.src='https://player.vimeo.com/video/1198833384?h=29b9398627&badge=0&autopause=0&autoplay=1';f.allow='autoplay; fullscreen; picture-in-picture';f.title='Red Door Cleaning video';v.appendChild(f)}
